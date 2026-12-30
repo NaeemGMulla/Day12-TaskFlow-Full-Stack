@@ -1,0 +1,5 @@
+async function patchTask(id,data){const r=await fetch('/api/tasks/'+id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok){alert('Task update failed.');return null}return r.json()}
+async function toggleTask(id,status){const t=await patchTask(id,{status:status==='Completed'?'Pending':'Completed'});if(t)location.reload()}
+async function changeStatus(id,status){const t=await patchTask(id,{status});if(t)location.reload()}
+async function deleteTask(id){if(!confirm('Delete this task?'))return;const r=await fetch('/api/tasks/'+id,{method:'DELETE'});if(r.ok)location.reload();else alert('Could not delete task.')}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.task-row').forEach(row=>row.style.display=b.dataset.filter==='All'||row.dataset.status===b.dataset.filter?'flex':'none')}));
