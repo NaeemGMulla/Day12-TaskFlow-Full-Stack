@@ -39,3 +39,10 @@ This repository includes `render.yaml` and `Procfile`. In Render, create a new B
 - `static/` — responsive styling and task interactions
 
 **Security note:** Set a strong `SECRET_KEY` environment variable before production use. This is an educational assignment project; add CSRF protection, rate limiting and stronger deployment/database configuration before handling real user data.
+
+
+## One-click deployment
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://dashboard.render.com/blueprint/new?repo=https://github.com/NaeemGMulla/Day12-TaskFlow-Full-Stack)
+
+Connect your GitHub account to Render, review the Blueprint settings, and click **Deploy Blueprint**. Render will provide the live `.onrender.com` URL after the service finishes deploying.
