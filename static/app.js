@@ -3,3 +3,4 @@ async function toggleTask(id,status){const t=await patchTask(id,{status:status==
 async function changeStatus(id,status){const t=await patchTask(id,{status});if(t)location.reload()}
 async function deleteTask(id){if(!confirm('Delete this task?'))return;const r=await fetch('/api/tasks/'+id,{method:'DELETE'});if(r.ok)location.reload();else alert('Could not delete task.')}
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.task-row').forEach(row=>row.style.display=b.dataset.filter==='All'||row.dataset.status===b.dataset.filter?'flex':'none')}));
+async function editTask(id,title){const next=prompt('Edit task title:',title);if(next===null)return;const clean=next.trim();if(!clean){alert('Task title cannot be empty.');return}const t=await patchTask(id,{title:clean});if(t)location.reload()}
